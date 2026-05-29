@@ -1,0 +1,140 @@
+/* تصفير المسافات وتنعيم الحركة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* التنسيق الجديد لتثبيت الصورة فوق وزق الكارت لتحت خالص */
+.intro-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background: #1a1a1a url('WhatsApp Image 2026-05-23 at 11.59.40 PM.jpeg') no-repeat center top;
+    background-size: contain;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* بيجبر كل العناصر تنزل لتحت خالص */
+    padding: 20px 15px;
+    z-index: 1;
+}
+
+/* الكارت الزجاجي: بقى أصغر بكتير، ونازل لتحت ومزاح على الجنب */
+.info-card {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 10px 15px; /* صغرنا المساحات الداخلية */
+    width: 90%;
+    max-width: 310px; /* صغرنا العرض الإجمالي للكارت */
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+
+    /* التريكة هنا: نزلناه لتحت خالص وأزاحناه على الجنب اليسار */
+    margin-bottom: 10px;
+    align-self: flex-start; /* بيزيح الكارت على الجنب (اليسار)، لو عايزاه يمين غيريها لـ flex-end */
+    margin-left: auto; /* لوزن المحاذاة مع الجنب */
+    margin-right: 5px;
+}
+
+/* تصغير حجم الخط جوة الكارت عشان يليق مع حجمه الجديد */
+.info-card p {
+    margin: 4px 0;
+    font-size: 0.8rem; /* تصغير الخط */
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.3;
+}
+
+/* سهم الإرشاد المتحرك ثابت في المنتصف بالأسفل */
+.scroll-arrow {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    animation: bounce 1.5s infinite;
+    margin-bottom: 5px;
+    align-self: center; /* بيفضل في النص عشان ما يترحلش مع الكارت */
+}
+
+/* قسم المنيو النظيف */
+.menu-section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 15px;
+    background: #141414;
+}
+
+.menu-card {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+.menu-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.menu-footer {
+    padding: 25px;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #FF7F7F;
+    margin-bottom: 10px;
+}
+
+.footer-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+}
+
+/* زرار اطلب الآن العائم */
+.floating-fab {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    background: linear-gradient(135deg, #FF8A7A, #FF5E62);
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 25px rgba(255, 94, 98, 0.4);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
